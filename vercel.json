@@ -2,37 +2,53 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "rewrites": [
-    {"source": "/v/:code", "destination": "/v/:code.html"},
-    {"source": "/f/:code", "destination": "/f/:code.html"},
-    {"source": "/verificar", "destination": "/verificar.html"}
+    {
+      "source": "/v/:code",
+      "destination": "/v/:code.html"
+    },
+    {
+      "source": "/f/:code",
+      "destination": "/f/:code.html"
+    },
+    {
+      "source": "/verificar",
+      "destination": "/verificar.html"
+    }
   ],
   "headers": [
     {
       "source": "/v/:path*",
       "headers": [
-        {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"},
-        {"key": "Cache-Control", "value": "no-store, max-age=0"}
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/f/:path*",
       "headers": [
-        {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"},
-        {"key": "Cache-Control", "value": "no-store, max-age=0"}
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
       ]
     },
     {
-      "source": "/data/:path*",
+      "source": "/verificar",
       "headers": [
-        {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"},
-        {"key": "Cache-Control", "value": "no-store, max-age=0"}
-      ]
-    },
-    {
-      "source": "/diplomas/:path*",
-      "headers": [
-        {"key": "X-Robots-Tag", "value": "noindex, nofollow"},
-        {"key": "Cache-Control", "value": "no-store, max-age=0"}
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0, must-revalidate"
+        }
       ]
     }
   ]

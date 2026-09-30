@@ -1,0 +1,18 @@
+ANDES PERÚ — V25 FALLBACK VERIFIER
+
+Corrección aplicada:
+- El verificador acepta AP-2023-DIP-*.
+- El verificador acepta AP-SIG-*.
+- Si un QR llega a /v/<codigo> o /f/<codigo> y una configuración antigua de Vercel lo envía al index,
+  el index detecta el código desde location.pathname y carga la ficha exacta automáticamente.
+- Se evita mostrar "Ingresa un código válido" para un código válido que llegó por QR.
+- Se mantienen las fichas estáticas exactas y los certificados históricos del V24.
+
+Rutas críticas:
+- /v/AP-2023-DIP-DDBF9668
+- /f/AP-SIG-MTZM-DDBF9668
+- /f/AP-SIG-JECT-DDBF9668
+
+Estado:
+- CORRECCIÓN LOCAL: PASS
+- DESPLIEGUE VERCEL: REQUIERE QUE LA CONEXIÓN OAUTH TENGA ACCESO AL PROYECTO DEL DOMINIO

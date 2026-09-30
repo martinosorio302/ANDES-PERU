@@ -1,26 +1,83 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verificación de diploma | Andes Perú</title><style>
-:root{--navy:#071a3a;--blue:#1768e5;--ink:#17243a;--muted:#66758a;--line:#dbe6f0;--ok:#087b58}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Verificación de diploma | Andes Perú</title>
+<style>
+:root{--navy:#071a3a;--blue:#1768e5;--ink:#17243a;--muted:#66758a;--line:#dbe6f0;--ok:#087b58;--bad:#8a2633}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#071a3a,#0a428d);min-height:100vh;color:white}
 header{padding:18px 22px;border-bottom:1px solid #ffffff24;display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#32bdf0,#1768e5);display:grid;place-items:center;font-size:28px;font-weight:900}
 header b{font-size:21px}header small{display:block;color:#bed1e8;margin-top:2px}
 main{width:min(920px,calc(100% - 28px));margin:38px auto 70px}.lead{color:#c8d8eb;line-height:1.6}
-.card{background:white;color:var(--ink);border-radius:24px;padding:25px;box-shadow:0 24px 70px #0005}.badge{display:inline-block;background:#e8f8f1;color:var(--ok);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:900}
-h1{font-size:clamp(29px,6vw,45px);line-height:1.08;color:var(--navy);margin:14px 0 6px}h2{color:var(--navy)}.course{font-size:18px;color:#53677f;line-height:1.5}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.field{border:1px solid var(--line);background:#fbfdff;border-radius:14px;padding:13px;min-width:0}.field span{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-size:10px;margin-bottom:5px}.field b{display:block;overflow-wrap:anywhere}.grade{font-size:26px;color:var(--blue)}
-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}th,td{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--navy);color:white}.signers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.signer{border:1px solid var(--line);border-radius:14px;padding:13px}.note{color:#718096;font-size:12px;line-height:1.5;margin-top:14px}.back{display:inline-flex;padding:11px 14px;border-radius:11px;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;margin-top:18px}
-@media(max-width:650px){.grid,.signers{grid-template-columns:1fr}}
-
-.search{background:white;border-radius:22px;padding:13px;margin-top:22px;box-shadow:0 24px 70px #0005}input{width:100%;border:0;outline:0;padding:15px 16px;font-size:18px;color:#17243a;border-radius:12px}button{width:100%;border:0;border-radius:12px;padding:13px 15px;background:#1768e5;color:#fff;font-weight:800;font-size:16px;margin-top:8px}.err{background:#fff;color:#8a2633;border-radius:18px;padding:18px;margin-top:18px;font-weight:700}
-</style></head><body><header><div class="logo">a</div><div><b>Andes Perú</b><small>Academia · E-learning · Certificación</small></div></header>
-<main><h1 style="color:white">Verificación de diploma</h1><p class="lead">Consulta pública mediante código único o QR. No requiere iniciar sesión.</p>
-<form class="search" id="f"><input id="code" autocomplete="off" spellcheck="false" placeholder="AP-2023-DIP-DDBF9668"><button>Verificar</button></form><div id="err"></div></main>
+.search{background:white;border-radius:22px;padding:13px;margin-top:22px;box-shadow:0 24px 70px #0005}
+input{width:100%;border:0;outline:0;padding:15px 16px;font-size:18px;color:#17243a;border-radius:12px}
+button{width:100%;border:0;border-radius:12px;padding:13px 15px;background:#1768e5;color:#fff;font-weight:800;font-size:16px;margin-top:8px}
+.msg{background:#fff;color:var(--ink);border-radius:18px;padding:18px;margin-top:18px;font-weight:700}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+</style>
+</head>
+<body>
+<header><div class="logo">a</div><div><b>Andes Perú</b><small>Academia · E-learning · Certificación</small></div></header>
+<main>
+<h1 style="font-size:clamp(42px,7vw,64px);line-height:.95;margin:0">Verificación de<br>diploma</h1>
+<p class="lead">Consulta pública mediante código único o QR. No requiere iniciar sesión.</p>
+<form class="search" id="f">
+  <input id="code" autocomplete="off" spellcheck="false" placeholder="AP-2023-DIP-DDBF9668">
+  <button type="submit">Verificar</button>
+</form>
+<div id="msg"></div>
+</main>
 <script>
-const clean=v=>String(v||"").trim().toUpperCase().replace(/[–—−]/g,"-").replace(/\s+/g,"");
+const clean = v => String(v||"").trim().toUpperCase().replace(/[–—−]/g,"-").replace(/\s+/g,"");
+const isSigner = c => /^AP-SIG-[A-Z0-9-]{6,90}$/.test(c);
+const isCert = c => /^AP-\d{4}-[A-Z0-9-]{5,90}$/.test(c);
+const msg = (t,bad=false) => document.getElementById("msg").innerHTML =
+  '<div class="msg '+(bad?'bad':'ok')+'">'+t+'</div>';
+
+async function loadExact(kind, code){
+  const file = kind === "f" ? "/f/"+encodeURIComponent(code)+".html" : "/v/"+encodeURIComponent(code)+".html";
+  try{
+    const r = await fetch(file,{cache:"no-store",redirect:"follow"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const body = await r.text();
+    // Guard against generic verifier recursion: exact file must contain the exact code.
+    if(!body.includes(code)) throw new Error("La ficha exacta no contiene el código");
+    document.open(); document.write(body); document.close();
+  }catch(e){
+    document.getElementById("code").value = code;
+    msg("Código no encontrado en el registro publicado: "+code,true);
+  }
+}
+
+function verifyCode(raw){
+  const c = clean(raw);
+  if(isSigner(c)) return loadExact("f",c);
+  if(isCert(c)) return loadExact("v",c);
+  msg("Ingresa un código válido.",true);
+}
+
 document.getElementById("f").addEventListener("submit",e=>{
- e.preventDefault(); const c=clean(document.getElementById("code").value);
- if(/^AP-SIG-[A-Z0-9-]{6,90}$/.test(c)) return location.assign("/f/"+encodeURIComponent(c));
- if(/^AP-\d{4}-[A-Z0-9-]{5,90}$/.test(c)) return location.assign("/v/"+encodeURIComponent(c));
- document.getElementById("err").innerHTML='<div class="err">Ingresa un código válido.</div>';
+  e.preventDefault();
+  verifyCode(document.getElementById("code").value);
 });
-</script></body></html>
+
+// QR/path fallback: if Vercel routes /v/<code> or /f/<code> to this index,
+// resolve it here automatically instead of showing a false invalid-code error.
+(function(){
+  const m = location.pathname.match(/^\/(v|f)\/([^/?#]+)\/?$/i);
+  if(!m) return;
+  const kind = m[1].toLowerCase();
+  const c = clean(decodeURIComponent(m[2]));
+  document.getElementById("code").value = c;
+  if((kind==="v" && isCert(c)) || (kind==="f" && isSigner(c))){
+    msg("Verificando "+c+"…");
+    loadExact(kind,c);
+  }else{
+    msg("El QR contiene un código con formato no válido.",true);
+  }
+})();
+</script>
+</body>
+</html>
