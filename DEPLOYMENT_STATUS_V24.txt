@@ -1,0 +1,38 @@
+ANDES PERÚ — DEPLOYMENT V24
+
+TARGET PRODUCTION DOMAIN:
+https://mja-andes-peru-andes-peru.vercel.app
+
+TARGET TEAM:
+Andes Peru (team_3kckbyKLptFBABCxUvOmsIx0)
+
+DEPLOYMENT CONTENT:
+- 95 certificate verification pages (/v/<code>)
+- 2 signer/expositor verification pages (/f/<code>)
+- Updated verifier accepting AP-2023-DIP, AP-SIG and historical AP-2026 codes
+- Final Aldo diploma PDF with notes/syllabus/QR
+- 3 exact QR image assets
+- Existing 94 historical certificate pages preserved
+
+QA COMPLETED LOCALLY:
+- 95/95 certificate routes HTTP 200: PASS
+- 2/2 signer routes HTTP 200: PASS
+- /verificar: PASS
+- Aldo PDF HTTP 200 + %PDF: PASS
+- Aldo PDF: 5 pages
+- Certificate code AP-2023-DIP-DDBF9668 present: PASS
+- QR diploma URL: PASS
+- QR María Teresita Zagaceta Mendoza URL: PASS
+- QR Josehlm Elmer Canto Tapia URL: PASS
+- Unknown certificate code -> 404: PASS
+
+PRODUCTION DEPLOYMENT STATUS:
+BLOCKED BY VERCEL AUTHORIZATION.
+The connected Vercel team is visible, but list_projects returns 0 projects.
+The existing production deployment/alias cannot be fetched through the current Vercel authorization.
+The MCP deployment action is unavailable for this connection.
+
+REQUIRED USER ACTION:
+Reconnect/extend the Vercel connection so the project controlling
+mja-andes-peru-andes-peru.vercel.app is authorized to ChatGPT.
+After that, this exact V24 package can be deployed without regenerating any QR.

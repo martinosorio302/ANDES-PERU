@@ -1,0 +1,18 @@
+{
+  "service": "andes-peru-static-verifier",
+  "version": "24.0.0",
+  "registered_codes": 95,
+  "academic_grades": "not supplied",
+  "production_status": "DEPLOYMENT_READY_NOT_YET_DEPLOYED",
+  "records": 94,
+  "publication_state": "awaiting_vercel_project_authorization",
+  "aldo_updated_codes": [
+    "AP-2026-CVD-109C6F03",
+    "AP-2026-CDO-093C3748",
+    "AP-2026-TOA-F6C2661D",
+    "AP-2026-EIG-51722BF4"
+  ],
+  "certificate_routes": 95,
+  "signer_routes": 2,
+  "aldo_diploma_code": "AP-2023-DIP-DDBF9668"
+}
